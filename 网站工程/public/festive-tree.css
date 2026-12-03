@@ -1,0 +1,21 @@
+.plan-christmas-tree {
+  display: none;
+}
+.map-shell:not(.is-3d) .plan-christmas-tree {
+  position: absolute;
+  display: block;
+  z-index: 1;
+  left: 651.2px;
+  top: 627px;
+  width: 86px;
+  height: 117px;
+  transform: translate(-50%, -94%);
+  background: url("assets/festive-tree-plan.webp") center bottom / contain no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(2px 3px 1px #304f5133);
+}
+.map-shell:not(.is-3d)[data-weather="3"] .plan-christmas-tree,
+.map-shell:not(.is-3d)[data-weather="4"] .plan-christmas-tree,
+.map-shell:not(.is-3d)[data-weather="5"] .plan-christmas-tree {
+  background-image: url("assets/festive-tree-night.webp");
+}

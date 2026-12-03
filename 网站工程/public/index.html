@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff7e9">
+  <meta name="description" content="沿着飘雪的海边街区散步，收集五家小店的店章，在街角邮局留下一句话。">
+  <title>互动卡带小镇 · 作品集</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guestbook.css">
+  <script defer src="buildings3d.js"></script>
+  <script defer src="avatar3d.js"></script>
+  <link rel="stylesheet" href="collectibles.css">
+  <link rel="stylesheet" href="gacha.css">
+  <link rel="stylesheet" href="festive-tree.css">
+  <script defer src="props3d.js"></script>
+  <script defer src="winter-inventory.js"></script>
+  <script defer src="street-life.js"></script>
+  <script defer src="gacha-art.js"></script>
+  <script defer src="collectibles.js"></script>
+  <script defer src="carousel3d.js"></script>
+  <script defer src="windchimes3d.js"></script>
+  <script defer src="festive-tree.js"></script>
+  <script defer src="cat-trail.js"></script>
+  <script defer src="island3d.js"></script>
+  <script defer src="guestbook.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <section class="explore-section" id="explore" aria-label="街区地图">
+      <div class="map-shell" id="mapShell">
+        <div class="map-viewport" id="mapViewport" tabindex="0" aria-label="点店招、粉钻、金币、街坊或扭蛋机，暖暖就会步行前往。用方向键移动，靠近粉钻和金币自动拾取，按 E 互动。">
+          <canvas id="islandCanvas" aria-hidden="true"></canvas>
+          <div class="map-stage" id="mapStage">
+            <div class="street-plan" aria-hidden="true">
+              <i class="plan-road east-west"></i><i class="plan-road north-south"></i>
+              <div class="plan-harbor">
+                <i class="plan-pier"></i><i class="plan-beacon"></i>
+                <i class="plan-boat"></i>
+                <i class="plan-float float-west"></i><i class="plan-float float-east"></i>
+              </div>
+              <i class="plan-carousel"><b></b></i>
+              <i class="plan-christmas-tree"></i>
+              <i class="plan-tree-chimes" aria-hidden="true"><b></b><b></b><b></b><b></b></i>
+              <i class="plan-roof s1" data-lights="12"><i class="plan-door-lamp"><b></b></i><i class="plan-door-lamp"><b></b></i></i><i class="plan-roof s2"></i><i class="plan-roof s3"><i class="plan-door-lamp"><b></b></i><i class="plan-door-lamp"><b></b></i></i><i class="plan-roof s4"></i><i class="plan-roof s5" data-lights="10"></i><i class="plan-roof s6"></i>
+            </div>
+            <div class="plan-snow" aria-hidden="true"></div>
+            <div class="map-hotspots" id="mapHotspots"><button type="button" class="gacha-map-label" id="gachaMapLabel" aria-label="前往二次元游戏厅旁的扭蛋机">扭蛋机</button></div>
+            <div class="avatar" id="avatar" role="img" aria-label="暖暖，粉色长发的游览角色">
+              <i class="nuan-hair" aria-hidden="true"></i>
+              <i class="nuan-legs" aria-hidden="true"></i><i class="nuan-arms" aria-hidden="true"></i>
+              <i class="nuan-blouse" aria-hidden="true"></i><i class="nuan-skirt" aria-hidden="true"></i>
+              <i class="nuan-face" aria-hidden="true"><b class="nuan-eyes"></b></i>
+              <i class="nuan-fringe" aria-hidden="true"></i>
+              <i class="plan-avatar-snow" aria-hidden="true"></i><i class="nuan-parasol" aria-hidden="true"><i class="parasol-snow"></i></i>
+            </div>
+          </div>
+        </div>
+        <div class="weather-flash" aria-hidden="true"></div>
+        <div class="scene-tools">
+          <div class="district-status">
+            <span class="weather-pill" id="themeButton" role="status">❄ 初雪</span>
+            <div class="stamp-hud" aria-label="本次散步的店章">
+              <span>本次店章 <strong id="visitedCount">0</strong> / 5</span>
+              <div id="passportStamps" class="pass-stamps" aria-label="本次收集的店章"><span data-stamp="gallery">01</span><span data-stamp="tools">02</span><span data-stamp="channel">03</span><span data-stamp="games">04</span><span data-stamp="novel">05</span></div>
+            </div>
+          </div>
+          <nav class="map-nav" aria-label="街区导航">
+            <button class="map-tool" id="openCatalog" type="button" aria-haspopup="dialog" aria-controls="catalog"><i class="collection-icon" aria-hidden="true"></i>店铺导航</button>
+            <button class="map-tool" id="navGuestbook" type="button" aria-label="访客留言"><i class="mail-icon" aria-hidden="true"></i>留言</button>
+            <button id="rewardButton" class="map-tool reward-button is-pending" type="button">✦ 查看简历</button>
+          </nav>
+        </div>
+        <div class="intro-card" id="introCard">
+          <p id="snowIntroHint" class="snow-intro-hint"></p>
+          <button class="start-button" id="startButton" type="button"><b class="play-triangle" aria-hidden="true"></b> 开始逛街 <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="mobile-controls" id="mobileControls" aria-label="移动角色"><button data-dir="up" aria-label="向上移动">↑</button><div><button data-dir="left" aria-label="向左移动">←</button><button data-dir="down" aria-label="向下移动">↓</button><button data-dir="right" aria-label="向右移动">→</button></div></div>
+      </div>
+    </section>
+  </main>
+  <dialog class="catalog-drawer" id="catalog" aria-labelledby="catalog-title">
+    <header class="catalog-header"><h2 id="catalog-title">店铺导航</h2><button type="button" id="closeCatalog" aria-label="关闭店铺导航" autofocus>×</button></header>
+    <div class="catalog-scroll">
+      <div class="destination-strip"><div id="destinationButtons" aria-label="快速前往店铺"></div></div>
+      <div class="catalog-map-tools"><span>点店招自动前往，靠近店门按 <kbd>E</kbd> 进入。</span><button class="map-tool" id="resetButton" type="button">回到路口</button></div>
+    </div>
+  </dialog>
+  <div class="overlay" id="detailOverlay" hidden><div class="dialog-backdrop" data-close="true"></div><article class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-describedby="detailDescription" tabindex="-1">
+    <div class="detail-media" id="detailMedia"></div><div class="detail-body"><h2 id="detailTitle"></h2><p id="detailDescription"></p><div class="detail-actions" id="detailActions"></div></div>
+  </article><button class="dialog-close" id="detailClose" type="button" aria-label="关闭">×</button></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

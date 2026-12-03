@@ -1,0 +1,15 @@
+卡带街区
+
+打开街区
+解压后双击最外层的 index.html，即可离线游玩。离线留言保存在当前浏览器。
+
+查看或复制源代码
+《卡带街区-完整源代码.txt》与 index.html 内容完全相同，采用 UTF-8 编码，内含脚本、样式、字体及图片。将 TXT 另存为 .html 即可打开。
+
+按模块编辑
+网站工程/public/ 内是拆分后的 HTML、CSS、JavaScript 和素材。
+网站工程/worker/ 内是在线留言接口，db/ 和 drizzle/ 内是数据表定义及迁移。
+
+运行工程
+安装 Node.js 22.13 或更高版本，在“网站工程”目录运行 npm run dev，然后打开终端显示的本地地址。开发服务重启后，测试留言会清空。
+运行 npm run build 可生成 dist/。如需把在线留言部署到自己的 Cloudflare Workers，请配置自己的 D1 数据库，绑定名为 DB，并对该库执行 drizzle/ 内的 SQL 迁移。

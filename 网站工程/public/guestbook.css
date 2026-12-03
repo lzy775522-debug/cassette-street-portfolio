@@ -1,0 +1,308 @@
+/*! Xiaolai (Version 3.121)
+Copyright 2020-2024 LXGW (https://github.com/lxgw/kose-font)
+Copyright 2014 Nozomi Seto (https://ja.osdn.net/projects/setofont/)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face {
+  font-family: 'Kadai Note';
+  src: url("assets/guestbook-xiaolai.woff2") format("woff2");
+  unicode-range: U+20-7E, U+B7, U+D7, U+2014, U+2018-2019, U+201C-201D, U+2026, U+2190, U+2192, U+21BA-21BB, U+3000-9FFF, U+FF00-FFEF;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.gb-room {
+  --gb-ink: #443a34;
+  --gb-muted: #75675e;
+  --gb-rose: #a15058;
+  width: min(548px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fcf9f0;
+  border: 1px solid #bbaa98;
+  border-radius: 19px 17px 19px 15px;
+  box-shadow: inset 0 0 0 3px #fffdf7, 0 15px 52px #342c304d;
+  color: var(--gb-ink);
+  font: 400 17px/1.55 var(--street-hand);
+  text-align: left;
+  color-scheme: light;
+}
+.gb-room:not([open]), .gb-room [hidden] { display: none !important; }
+.gb-room::backdrop { background: #37353d77; backdrop-filter: blur(3px); }
+.gb-room *, .gb-room *::before, .gb-room *::after { box-sizing: border-box; }
+.gb-binding { padding: 0 clamp(12px, 3.5vw, 26px) 10px; }
+.gb-cover {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 15px 0 13px;
+  border-bottom: 1px solid #ded2c3;
+}
+.gb-cover h2 {
+  margin: 0;
+  color: var(--gb-ink);
+  font: 400 clamp(22px, 5.1vw, 32px)/1.25 var(--street-hand);
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+.gb-actions { display: flex; align-items: center; gap: 6px; }
+.gb-room button, .gb-room input, .gb-room textarea { font-family: var(--street-hand); }
+.gb-room button {
+  display: inline-grid;
+  place-items: center;
+  padding: 6px 10px;
+  color: #715b50;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px 14px 11px 13px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  min-height: 36px;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.gb-room .gb-primary {
+  background: #f2d7d3;
+  color: #683941;
+  border-color: #cf9292;
+  box-shadow: 0 2px 0 #d6b5ac;
+}
+.gb-room .gb-primary:hover { background: #ecc5c5; }
+.gb-room .gb-round { width: 36px; height: 36px; padding: 0; font: 21px/1 var(--street-hand); border-radius: 50%; }
+.gb-room .gb-refresh { color: #8c7970; }
+.gb-room .gb-close { border-color: #d4c6b7; color: #65574c; }
+.gb-room :is(.gb-round,.gb-back):hover { background: #f1eade; }
+.gb-room button:disabled { opacity: .6; cursor: wait; }
+.gb-room :is(button, input, textarea, [tabindex="0"]):focus-visible { outline: 2px solid #a5616a; outline-offset: 2px; }
+.gb-room #gbTitle:focus { outline: none; }
+.gb-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gb-feed, .gb-form {
+  margin: 0;
+  padding: 31px 7px 11px;
+}
+.gb-feed {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: min(65vh, 610px);
+  max-height: min(65dvh, 610px);
+  scrollbar-width: thin;
+  scrollbar-color: #c9b4a5 transparent;
+}
+.gb-note, .gb-room .gb-empty {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(180px, 42vw, 223px);
+  margin: 0 0 29px;
+  padding: 19px clamp(11px, 3.5vw, 23px) 7px;
+  border: 11px solid transparent;
+  border-image: url("assets/note-frame.webp") 22 fill / 11px / 0 stretch;
+  filter: drop-shadow(1px 3px 2px #46392f33);
+  overflow-wrap: anywhere;
+}
+.gb-note, .gb-room .gb-empty { display: flex; flex-direction: column; }
+.gb-note:last-child, .gb-room .gb-empty { margin-bottom: 4px; }
+.gb-note::before, .gb-empty::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: clamp(83px, 24%, 107px);
+  aspect-ratio: 169 / 62;
+  transform: translate(-50%, -58%);
+  background: url("assets/note-tape.webp") no-repeat center/contain;
+  pointer-events: none;
+}
+.gb-note::after, .gb-empty::after {
+  content: '';
+  position: absolute;
+  right: clamp(9px, 3vw, 15px);
+  bottom: 13px;
+  width: clamp(36px, 10%, 45px);
+  aspect-ratio: 66 / 86;
+  background: url("assets/note-bunny.webp") no-repeat center/contain;
+  pointer-events: none;
+}
+.gb-room .gb-note p, .gb-room .gb-empty, .gb-room textarea {
+  color: var(--gb-ink);
+  font: 400 clamp(19px, 4.6vw, 23px)/1.65 var(--street-hand);
+  letter-spacing: .025em;
+}
+.gb-room .gb-empty { justify-content: center; padding: 26px 19% 29px 7%; color: #746459; }
+.gb-room .gb-note p { margin: 0; white-space: pre-wrap; }
+.gb-room .gb-note footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  align-items: baseline;
+  margin: auto 0 0;
+  padding: 25px 58px 2px 0;
+  min-height: 71px;
+  background: transparent;
+  color: var(--gb-muted);
+  font: 400 15px/1.4 var(--street-hand);
+}
+.gb-note time { white-space: nowrap; font-size: 13px; }
+.gb-room .gb-draft { margin-bottom: 4px; }
+.gb-room textarea {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  height: clamp(105px, 24vh, 147px);
+  height: clamp(105px, 24dvh, 147px);
+  margin: 0;
+  padding: 3px 1px 4px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  caret-color: var(--gb-rose);
+  resize: none;
+  scrollbar-width: thin;
+}
+.gb-room textarea:focus-visible { outline: 1px dashed #bfa79d; outline-offset: 3px; }
+.gb-room textarea::placeholder, .gb-room input::placeholder { color: #827469; opacity: 1; }
+.gb-room .gb-signature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  margin: auto 0 0;
+  min-height: 50px;
+  padding: 15px 57px 0 0;
+  font-size: 15px;
+  color: var(--gb-muted);
+}
+.gb-room .gb-signature input {
+  width: min(120px, 100%);
+  min-width: 35px;
+  flex: 0 1 120px;
+  height: 31px;
+  color: var(--gb-ink);
+  padding: 0 3px 2px;
+  border: 0;
+  border-bottom: 1px dashed #b9a89b;
+  border-radius: 0;
+  font-size: 17px;
+  background: transparent;
+}
+.gb-count { padding-right: 57px; color: var(--gb-muted); text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+.gb-error { margin: 11px 6px 0; color: #8c4148; font-size: 15px; line-height: 1.4; }
+.gb-error:empty, .gb-count:empty { display: none; }
+@media (max-width: 430px) {
+  .gb-cover { padding: 12px 0; gap: 5px; }
+  .gb-actions { gap: 3px; }
+  .gb-room button { padding-inline: 7px; }
+  .gb-room .gb-round { width: 32px; }
+  .gb-feed, .gb-form { padding-inline: 3px; }
+}
+@media (max-height: 480px) {
+  .gb-cover { padding-block: 6px; }
+  .gb-room textarea { height: 92px; }
+  .gb-note, .gb-room .gb-empty { min-height: 150px; }
+}
+@media (max-width: 340px) {
+  .gb-binding { padding-inline: 9px; }
+  .gb-cover { gap: 4px; flex-wrap: wrap; }
+  .gb-cover h2 { font-size: 20px; }
+  .gb-actions { margin-left: auto; gap: 2px; }
+  .gb-room button { padding-inline: 5px; font-size: 15px; }
+}
